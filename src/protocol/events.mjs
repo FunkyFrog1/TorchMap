@@ -66,6 +66,9 @@ export function change(state, e, map) {
         kind: e.kind,
         checkpointId: e.checkpointId ?? null,
         dataset: e.dataset ?? "",
+        ...(e.kind === "eval" && ["validation", "test"].includes(e.split)
+          ? { split: e.split }
+          : {}),
         protocolId: e.protocolId ?? "",
         config: e.config ?? {},
         status: "queued",

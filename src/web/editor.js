@@ -1,4 +1,4 @@
-import { t, language, setLanguage } from "./i18n.js";
+import { t, tr, language, setLanguage } from "./i18n.js";
 import {
   COLORS,
   COLOR_LABELS,
@@ -121,15 +121,16 @@ export class NodeEditor {
       .join("\n");
     const palette = document.querySelector("#color-options");
     palette.replaceChildren();
-    for (const [key, color] of Object.entries(COLORS)) {
+    const autoColor = `linear-gradient(135deg, ${COLORS.blue} 0 33%, ${COLORS.amber} 33% 66%, ${COLORS.rose} 66%)`;
+    for (const [key, color] of [["auto", autoColor], ...Object.entries(COLORS)]) {
       const label = element("label", undefined, "color-choice");
-      label.title = t(COLOR_LABELS[key]);
+      label.title = key === "auto" ? tr("自动配色", "Automatic color") : t(COLOR_LABELS[key]);
       const input = element("input");
       input.type = "radio";
       input.name = "accent";
       input.value = key;
-      input.checked = (node?.accent || draft.accent || "blue") === key;
-      input.setAttribute("aria-label", t(COLOR_LABELS[key]));
+      input.checked = (node?.accent || draft.accent || "auto") === key;
+      input.setAttribute("aria-label", label.title);
       const chip = element("span");
       chip.style.background = color;
       label.append(input, chip);

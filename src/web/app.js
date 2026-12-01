@@ -90,7 +90,6 @@ canvas.onCreate = (source, draft) => {
   if (leavingProject) return;
   editor.open(project, null, {
     ...draft,
-    accent: source.accent,
     parents: [{ from: source.id, kind: "branch" }],
   });
 };

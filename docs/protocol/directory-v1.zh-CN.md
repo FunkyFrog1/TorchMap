@@ -27,11 +27,11 @@
 
 | 文件 | 必要字段与含义 |
 |---|---|
-| project.json | protocol、id、title。可选 description 和 layout，后者按版本 ID 保存画布 row。 |
+| project.json | protocol、id、title。可选 description、layout 和 datasets。layout 按版本 ID 保存画布 row，datasets 可替数据集指定默认 split。 |
 | version.json | id、title、date、parents。独立起点使用空数组。parents 支持版本 ID，或含 id、kind、label 的对象；kind 取 branch、finetune 或 merge。可选 summary、changes、initialization、configuration。 |
 | run.json | id、version_id、status、attempt、checkpoints。可选 config、step、total、last_seen、init_from、attempts。last_seen 是最近一次可信运行观测的 ISO 时间。init_from 指向实际加载的某份 checkpoint。checkpoints 中每项包含 id、step、weights、uri，URI 是本地相对路径或外部位置。 |
 | metrics.jsonl | 每行是一项完整采样，含 attempt、step、metrics，可附 time。metrics 用具名的有限数值，同名指标统一单位。行尾换行表示该行发布完成。 |
-| evals/*/eval.json | id、checkpoint_id、dataset、protocol、status、progress。progress 分开记录 done 和 total。独立评测归入产生被测权重的 run。|
+| evals/*/eval.json | id、checkpoint_id、dataset、protocol、status、progress。请填写 split（validation 或 test）以指定页面。progress 分开记录 done 和 total。独立评测归入产生被测权重的 run。|
 | evals/*/summary.json | 完整评分后发布，metrics 为具名数值。可附 recordings_by_metric、units、timing 等统计口径。评测曲线的横坐标取 checkpoint.step。|
 
 例如父版本 `a` 的训练发布 `a-40000-raw`。子版本 `b` 的 parents 包含 `a`，实际加载权重的 run 将 init_from 设为 `a-40000-raw`。若只继承代码并从头训练，init_from 为 null。相同步数的原始权重和 EMA 权重分别登记。多个数据集或评测协议各建一个 eval 目录，图表依据 dataset、protocol、weights、指标名分组。

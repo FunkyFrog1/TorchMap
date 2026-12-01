@@ -46,7 +46,7 @@ function inferred(dataset) {
   return "";
 }
 const evaluationSplit = (dataset, split) =>
-  split || inferred(dataset) || "validation";
+  split === "validation" || split === "test" ? split : inferred(dataset) || "validation";
 
 export function runProgress(run, evaluations, checkpoints) {
   let training = null;
@@ -302,9 +302,9 @@ export function evaluationView(ctx) {
   }
   const pending = ctx.evals.filter(e =>
     ctx.weightById.get(e.checkpointId)?.runId === ctx.run.id &&
-    ["queued","running","partial","failed"].includes(e.status) &&
+    ["queued","running","partial","failed","stopped"].includes(e.status) &&
     evaluationSplit(e.dataset, e.split) === ctx.view);
-  const priority = { running: 0, failed: 1, partial: 2, queued: 3 };
+  const priority = { running: 0, failed: 1, partial: 2, queued: 3, stopped: 4 };
   pending.sort((a, b) =>
     priority[a.status] - priority[b.status] ||
     a.dataset.localeCompare(b.dataset) ||

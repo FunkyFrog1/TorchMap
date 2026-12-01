@@ -1245,6 +1245,20 @@ test("branch inspector overlays parent curves and follows the exact evaluation c
   await expect(page.locator(".evaluation-progress")).toContainText("Queued");
   await expect(page.locator(".sidebar-progress-value").nth(1)).toHaveText("1 / 2");
   await expect(page.locator("#run-select")).toBeHidden();
+  const stopped = {runId: "stopped-test", attempt: 1};
+  await emit("run.created", {
+    runId: stopped.runId, versionId: "branch", kind: "eval",
+    checkpointId: "ck-branch", dataset: "ImageNet-C", split: "test", protocolId: "v1",
+  });
+  await emit("attempt.started", stopped);
+  await emit("metric", { ...stopped, name: "evaluated", step: 1, value: 1 });
+  await emit("attempt.ended", { ...stopped, status: "stopped" });
+  await page.locator('[data-view="test"]').click();
+  await expect(page.locator(".evaluation-progress")).toHaveText("ImageNet-C · 40 · Stopped · 1");
+  await expect(page.locator(".sidebar-progress-value").nth(2)).toHaveText("0 / 1");
+  await page.locator('[data-view="validation"]').click();
+  await expect(page.locator(".evaluation-progress")).toContainText("Queued");
+  await expect(page.locator(".evaluation-progress")).not.toContainText("ImageNet-C");
   await emit("run.created", {
     runId: "second",
     versionId: "branch",

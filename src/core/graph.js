@@ -19,6 +19,40 @@ export const COLOR_LABELS = {
   rose: "藕灰",
   slate: "雾蓝",
 };
+
+export function mapAccents(project, directoryMode = false) {
+  const colors = ["blue", "amber", "cyan", "rose", "green", "purple", "slate", "gray"];
+  const neighbors = new Map(project.nodes.map(({ id }) => [id, []]));
+  for (const { from, to } of project.edges) {
+    neighbors.get(from).push(to);
+    neighbors.get(to).push(from);
+  }
+  const ordered = [...project.nodes].sort(
+    (a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id),
+  );
+  const accents = new Map(), used = new Map(), recent = [];
+  for (const { id, accent } of ordered) {
+    let color = accent;
+    if (directoryMode || !Object.hasOwn(COLORS, accent)) {
+      const penalty = new Map(colors.map(key => [key, Number(recent.includes(key))]));
+      for (const neighbor of neighbors.get(id)) {
+        const other = accents.get(neighbor);
+        if (other) penalty.set(other, penalty.get(other) + 2);
+      }
+      color = [...colors].sort((a, b) =>
+        penalty.get(a) - penalty.get(b) ||
+        Number(b === accent) - Number(a === accent) ||
+        (used.get(a) ?? 0) - (used.get(b) ?? 0),
+      )[0];
+    }
+    accents.set(id, color);
+    used.set(color, (used.get(color) ?? 0) + 1);
+    recent.push(color);
+    if (recent.length > 3) recent.shift();
+  }
+  return accents;
+}
+
 export const STATUS = {
   recorded: "已记录",
   planned: "计划中",
@@ -81,7 +115,7 @@ export function normalizeProject(raw) {
       title: String(node.title).trim(),
       ...(typeof node.creator === "string" && node.creator.trim() ? { creator: node.creator.trim() } : {}),
       date,
-      accent: Object.hasOwn(COLORS, node.accent) ? node.accent : "blue",
+      accent: Object.hasOwn(COLORS, node.accent) ? node.accent : "auto",
       status: Object.hasOwn(STATUS, node.status) ? node.status : "recorded",
       summary: String(node.summary || ""),
       configuration: String(node.configuration || ""),

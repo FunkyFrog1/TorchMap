@@ -26,7 +26,9 @@ Double-click a card to open its training curves. Its direct parent is included i
 
 Validation and test results attach to the checkpoint that produced them. If you evaluate a 40K checkpoint after training has finished, its score appears at step 40,000. Each result keeps its dataset, evaluation protocol and weight variant so teammates can interpret the comparison.
 
-The sidebar tracks training steps and completed checkpoint evaluations. Open Validation or Test to see which evaluations are queued, running or failed. Each view downloads its own data, then requests changes on refresh. Resumed curves follow the restored checkpoint, and each legend shows when its metric was last observed.
+Set `"split": "test"` or `"split": "validation"` in `eval.json` or in the evaluation's `run.created` event. This selects the tab independently of the dataset name.
+
+The sidebar tracks training steps and completed checkpoint evaluations. Open Validation or Test to see which evaluations are queued, running, failed or stopped. Each view downloads its own data, then requests changes on refresh. Resumed curves follow the restored checkpoint, and each legend shows when its metric was last observed.
 
 ## Add an experiment with Codex
 

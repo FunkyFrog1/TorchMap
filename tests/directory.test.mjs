@@ -22,6 +22,7 @@ test("one dated version, two independent runs, rollback and late evaluation", as
     protocol: "tensormap/directory-1",
     id: "lab",
     title: "Lab",
+    datasets: { "ImageNet-C": { split: "validation" } },
   });
   await put(version, "version.json", {
     id: "v",
@@ -54,7 +55,8 @@ test("one dated version, two independent runs, rollback and late evaluation", as
   await put(ed, "eval.json", {
     id: "later",
     checkpoint_id: "a-5",
-    dataset: "test",
+    dataset: "ImageNet-C",
+    split: "test",
     protocol: "v1",
     status: "succeeded",
     progress: { done: 7, total: 7 },
@@ -64,6 +66,7 @@ test("one dated version, two independent runs, rollback and late evaluation", as
   const syncing = (await store.ledger("lab")).snapshot();
   const pendingSummary = syncing.runs.find((r) => r.id === "later");
   assert.equal(pendingSummary.summary, null);
+  assert.equal(pendingSummary.split, "test");
   assert.deepEqual(pendingSummary.finalMetrics, []);
   await put(ed, "summary.json", { metrics: { accuracy: 0.8 } });
   const db = await new DirectoryStore(tmp).ledger("lab"),

@@ -4,6 +4,7 @@ import {
   STATUS,
   RELATIONS,
   layoutProject,
+  mapAccents,
   relatives,
   wirePath,
 } from "../core/graph.js";
@@ -162,6 +163,7 @@ export class MapCanvas {
     this.cancelBranchDrag?.();
     this.project = project;
     this.selected = selected;
+    this.accents = mapAccents(project, document.body.classList.contains("directory-mode"));
     const byGeneration=this.prefs.mode==="generation";
     const picker=document.getElementById("board-order");
     picker.value=byGeneration?"generation":"date";
@@ -206,10 +208,9 @@ export class MapCanvas {
       band.append(heading);
       this.world.insertBefore(band, this.wires);
     }
-    const positions = new Map(layout.nodes.map((n) => [n.id, n]));
     for (const edge of project.edges) {
       const d = wirePath(edge, layout, project.edges),
-        color = COLORS[positions.get(edge.to).accent];
+        color = COLORS[this.accents.get(edge.to)];
       const path = svg("path", { d, class: "wire " + edge.kind });
       path.style.setProperty("--accent", color);
       path.dataset.from = edge.from;
@@ -224,7 +225,7 @@ export class MapCanvas {
       const card = element("button", "experiment-node");
       card.type = "button";
       card.dataset.id = node.id;
-      card.style.setProperty("--accent", COLORS[node.accent]);
+      card.style.setProperty("--accent", COLORS[this.accents.get(node.id)]);
       card.style.left = node.x + "px";
       card.style.top = node.y + "px";
       const parents = project.edges.filter((e) => e.to === node.id).length;
@@ -384,7 +385,7 @@ export class MapCanvas {
     handle.setAttribute("aria-label", t("拖出新版本") + " · " + node.title);
     handle.style.left = node.x + this.layout.nodeWidth + "px";
     handle.style.top = node.y + this.layout.nodeHeight / 2 + "px";
-    handle.style.setProperty("--accent", COLORS[node.accent]);
+    handle.style.setProperty("--accent", COLORS[this.accents.get(node.id)]);
     let gesture = null;
     const targetAt = (event) => {
       const rect = this.viewport.getBoundingClientRect();
@@ -597,7 +598,7 @@ export class MapCanvas {
     }
     for(const n of nodes){
       const active=n.id===this.selected;
-      this.miniView.append(svg("rect",{x:n.x,y:n.y,width:nodeWidth,height:nodeHeight,rx:8,fill:related.has(n.id) ? COLORS[n.accent]||"#9ba6aa" : "var(--mini-muted, #dadbda)",stroke:active?"var(--mini-selected, #3a555e)":"none","stroke-width":10}));
+      this.miniView.append(svg("rect",{x:n.x,y:n.y,width:nodeWidth,height:nodeHeight,rx:8,fill:related.has(n.id) ? COLORS[this.accents.get(n.id)] : "var(--mini-muted, #dadbda)",stroke:active?"var(--mini-selected, #3a555e)":"none","stroke-width":10}));
     }
     this.miniFrame=svg("rect",{class:"mini-frame"});
     this.miniView.append(this.miniFrame);

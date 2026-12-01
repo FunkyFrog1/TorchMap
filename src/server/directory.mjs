@@ -135,7 +135,9 @@ async function loadDirectory(dir, project) {
             kind: "eval",
             checkpointId: e.checkpoint_id,
             dataset: e.dataset,
-            split: e.split ?? project.datasets?.[e.dataset]?.split,
+            split: ["validation", "test"].includes(e.split)
+              ? e.split
+              : project.datasets?.[e.dataset]?.split,
             protocolId: e.protocol,
             status: e.status,
             step: e.progress?.done ?? null,

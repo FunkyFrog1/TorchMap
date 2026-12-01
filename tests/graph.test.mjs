@@ -5,6 +5,7 @@ import {
   normalizeProject,
   relatives,
   layoutProject,
+  mapAccents,
   wirePath,
   safeLink,
 } from "../src/core/graph.js";
@@ -35,6 +36,20 @@ test("all upstream parents are included; descendants and sibling branches are ex
   ]);
   assert.deepEqual([...relatives(project.edges, "a")].sort(), ["a", "base"]);
   assert.deepEqual([...relatives(project.edges, "base")], ["base"]);
+});
+test("map accents distinguish linked and neighboring cards without changing saved colors", () => {
+  const p = normalizeProject({
+    ...project,
+    nodes: project.nodes.map(node => ({ ...node, accent: "green" })),
+  });
+  const automatic = mapAccents(p, true);
+  assert.equal(new Set(automatic.values()).size, 4);
+  assert.deepEqual([...mapAccents(p).values()], Array(4).fill("green"));
+  assert.deepEqual(mapAccents({ ...p, nodes: [...p.nodes].reverse() }, true), automatic);
+  const later = { id: "new", title: "Later", date: "2026-11-04", accent: "green" };
+  const extended = mapAccents({ ...p, nodes: [...p.nodes, later] }, true);
+  for (const [id, color] of automatic) assert.equal(extended.get(id), color);
+  assert.equal(new Set(mapAccents(normalizeProject(project)).values()).size, 4);
 });
 test("cycles, duplicate IDs and missing parents are rejected before saving", () => {
   assert.throws(
