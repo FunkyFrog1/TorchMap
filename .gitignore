@@ -5,8 +5,7 @@ coverage/
 dist/
 
 # Local projects and private data
-/data/*
-!/data/.gitkeep
+/data/
 
 # Credentials and local environment
 .env

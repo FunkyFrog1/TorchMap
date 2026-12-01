@@ -4,7 +4,7 @@
 
 Give each model version a card. Connect cards to show what came from where, then open any card to find what changed, how it trained, and which checkpoint earned each score.
 
-[Quick start](#quick-start) · [Use it from AI agents](#use-torchmap-from-ai-agents) · [Connect your runs](#connect-your-runs) · [简体中文](README.zh-CN.md)
+[Quick start](#quick-start) · [Use it from AI agents](#use-torchmap-from-ai-agents) · [Connect your runs](#connect-your-runs) · [简体中文](docs/README.zh-CN.md)
 
 ![TorchMap roadmap showing a baseline, ablations, fine-tunes, and merged experiments](docs/assets/torchmap-readme-map.png)
 
@@ -20,7 +20,7 @@ cd TorchMap
 npm start
 ```
 
-Open the local viewer and try the built-in model roadmap. On Windows, you can also double-click `start.cmd` to launch the viewer. [Open TorchMap locally](http://127.0.0.1:18770)
+Open the local viewer and try the built-in model roadmap. [Open TorchMap locally](http://127.0.0.1:18770)
 
 To try training and evaluation together, keep the viewer running and open a second terminal in the same folder.
 
@@ -81,7 +81,7 @@ Try asking, “Which checkpoint did Delayed decay start from? Compare its 55K EM
 
 - **Existing experiment files.** Point the directory viewer at your shared project folder with `node src/directory-server.mjs "/path/to/projects"`. [Directory format](docs/protocol/directory-v1.zh-CN.md)
 - **Training and evaluation scripts.** Use `node src/cli.mjs help` or adapt the example to report metrics, register weights, and attach results. Set `"split": "test"` or `"split": "validation"` explicitly for custom datasets. [Event protocol](docs/protocol/v0.1.zh-CN.md) · [Runnable example](examples/walkthrough.mjs)
-- **Codex skill.** Give the included skill your project folder and output paths to register a version or attach a report to a checkpoint. [Portable skill](skills/torchmap/)
+- **Codex skill.** Give the included skill your project folder and output paths to register a version or attach a report to a checkpoint. [TorchMap skill](.agents/skills/torchmap/SKILL.md)
 
 The protocol is framework-independent and retains the `tensormap/…` identifiers and `TENSORMAP_*` environment variables. The viewer binds to loopback. Use an SSH tunnel for shared access.
 
