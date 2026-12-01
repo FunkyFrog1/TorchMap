@@ -1,46 +1,18 @@
-# *🗺️ TorchMap — A Shared **MAP** of Model Versions and Experiments*
+# TorchMap
 
-[![Quick start](https://img.shields.io/badge/Quick_start-Run_locally-477389)](#quick-start) [![Codex Skill](https://img.shields.io/badge/Codex-Skill-54745d)](.agents/skills/torchmap/SKILL.md) [![Data protocol](https://img.shields.io/badge/Data-Protocol-806449)](docs/protocol/directory-v1.zh-CN.md) · [简体中文](README.zh-CN.md)
+**A local dashboard for model versions, training curves, and checkpoint evaluations.**
 
----
+See which model a run started from, what changed, and which checkpoint produced its score. 把模型分支、训练曲线和测试结果放在同一张路线图上。
 
-## Introduction
+[Quick start](#quick-start) · [简体中文](README.zh-CN.md) · [Connect your runs](#connect-your-runs) · [Codex skill](.agents/skills/torchmap/SKILL.md)
 
-TorchMap organizes experiments around a shared **MAP** of model versions. Each card records the parent model and the change under study. Training runs, configurations, checkpoints, and evaluation results attach to that card, so a team can trace a reported score back to the model and weights that produced it.
+![TorchMap roadmap showing a baseline, ablations, fine-tunes, and merged experiments](docs/assets/torchmap-readme-map.png)
 
-<p align="center">
-  <a href="docs/assets/torchmap-layouts.gif"><img src="docs/assets/torchmap-layouts.gif" alt="A 24-version project switching between date and generation layouts" width="620"></a>
-</p>
-
-**Figure 1.** The same 24 model versions arranged by date and by generation. The highlighted path traces one branch back to its baseline. Model names and change notes are anonymized. 🐸 and 🐵 identify the two contributors.
-
-## Working with the **MAP**
-
-Create a card when you change the model or training recipe. Link it to its parent and record whether training started from scratch or continued from a checkpoint. A repeat with a second random seed belongs under the same card as a separate run.
-
-Double-click a card to open its training curves. Its direct parent is included in the comparison by default. Check other cards on the **MAP** to compare additional branches. In the example below, one run continues from a parent checkpoint and follows a different learning-rate schedule.
-
-<p align="center">
-  <a href="docs/assets/torchmap-curves.png"><img src="docs/assets/torchmap-curves.png" alt="Training view with pinned metrics, grouped curves, and model change notes" width="760"></a>
-</p>
-
-Validation and test results attach to the checkpoint that produced them. If you evaluate a 40K checkpoint after training has finished, its score appears at step 40,000. Each result keeps its dataset, evaluation protocol and weight variant so teammates can interpret the comparison.
-
-Set `"split": "test"` or `"split": "validation"` in `eval.json` or in the evaluation's `run.created` event. This selects the tab independently of the dataset name.
-
-The sidebar tracks training steps and completed checkpoint evaluations. Open Validation or Test to see which evaluations are queued, running, failed or stopped. Each view downloads its own data, then requests changes on refresh. Resumed curves follow the restored checkpoint, and each legend shows when its metric was last observed.
-
-## Add an experiment with Codex
-
-TorchMap includes a [Codex skill](.agents/skills/torchmap/SKILL.md) for registering versions and connecting existing results. Open this checkout in Codex, give it the shared project directory and the paths to your outputs, and describe the experiment in plain language. For example:
-
-> Add a label-smoothing branch under M1. It trained from scratch. Attach this run’s configuration and loss, then link the validation and test reports to its 40K checkpoint.
-
-Colleagues working in another repository can install the [portable skill](skills/torchmap/) and contribute to the same shared project.
+The roadmap groups versions by date or generation. Select a card to trace its ancestors. [See both layouts in motion](docs/assets/torchmap-layouts.gif)
 
 ## Quick start
 
-Requires Node.js 22 or later.
+Requires **Node.js 22 or later**.
 
 ```sh
 git clone https://github.com/FunkyFrog1/TorchMap.git
@@ -48,23 +20,43 @@ cd TorchMap
 npm start
 ```
 
-Open the [local viewer](http://127.0.0.1:18770). To explore a sample project, run `node examples/walkthrough.mjs` in a second terminal and open the address it prints. The example includes a baseline, a continuation from 40K and checkpoint evaluations.
+Open the local viewer and try the built-in model roadmap. On Windows, you can also double-click `start.cmd` to launch the viewer. [Open TorchMap locally](http://127.0.0.1:18770)
 
-## Connect your own project
+To try training and evaluation together, keep the viewer running and open a second terminal in the same folder.
 
-- **Existing experiment directories.** Run `node src/directory-server.mjs <projects-root>` to browse a shared project. Each dated version directory holds its runs. [Directory protocol (Chinese)](docs/protocol/directory-v1.zh-CN.md)
-- **Training and evaluation scripts.** Run `node src/cli.mjs help` or adapt the [HTTP example](examples/walkthrough.mjs) to report metrics, register checkpoints and attach evaluations. [Event protocol (Chinese)](docs/protocol/v0.1.zh-CN.md)
+```sh
+node examples/walkthrough.mjs
+```
 
-The protocol is framework-independent. Existing projects use the original `tensormap/…` identifiers and `TENSORMAP_*` environment variables. For a shared deployment, access the service over loopback or an SSH tunnel. The service has no built-in authentication.
+Open the URL printed by the script. This fictional project includes a baseline, a run continued from a 40K EMA checkpoint, and evaluations linked to specific checkpoints.
+
+## Follow an experiment
+
+1. **Record the change.** Add a model card, link its upstream versions, and describe what changed. Repeats with a different seed can share a card as separate runs.
+2. **Compare training.** Double-click a card to see its curves alongside its direct parent. Select more cards on the roadmap to compare other branches.
+3. **Find the checkpoint behind a score.** A late test of a 40K checkpoint still appears at step 40,000. Each result carries its dataset, protocol, and weight variant.
+
+<details>
+<summary>See training curves and test results</summary>
+
+![Training view comparing a fine-tune from 40K with its parent](docs/assets/torchmap-readme-training.png)
+
+![Test view comparing Top-1 accuracy and Macro F1 by training checkpoint](docs/assets/torchmap-readme-test.png)
+
+Screenshots use fictional metrics.
+
+</details>
+
+## Connect your runs
+
+- **Existing experiment files.** Point the directory viewer at your shared project folder with `node src/directory-server.mjs "/path/to/projects"`. [Directory format](docs/protocol/directory-v1.zh-CN.md)
+- **Training and evaluation scripts.** Use `node src/cli.mjs help` or adapt the example to report metrics, register weights, and attach results. Set `"split": "test"` or `"split": "validation"` explicitly for custom datasets. [Event protocol](docs/protocol/v0.1.zh-CN.md) · [Runnable example](examples/walkthrough.mjs)
+- **Codex.** Give the included skill your project folder and output paths, then ask it to register a version or attach a report to a checkpoint. [Portable skill](skills/torchmap/)
+
+The protocol is framework-independent and retains the `tensormap/…` identifiers and `TENSORMAP_*` environment variables. The viewer binds to loopback. Use an SSH tunnel for shared access.
 
 **Development** · `npm ci` · `npm test` · `npx playwright install chromium` · `npm run test:ui`
 
-## Releases
+[v0.6.0](https://github.com/FunkyFrog1/TorchMap/tree/v0.6.0) · [Report an issue](https://github.com/FunkyFrog1/TorchMap/issues) · [MIT license](LICENSE)
 
-**2026-11-06 · First release**
-
-Teams can maintain a shared model version **MAP** and explore branches by date or generation. Each card brings together training configurations, metric comparisons, and validation and test results linked to their checkpoints. The included Codex Skill helps contributors add existing experiments to the same **MAP**.
-
-Contributions and [issues](https://github.com/FunkyFrog1/TorchMap/issues) are welcome. Contact: [zgx13025221026@163.com](mailto:zgx13025221026@163.com).
-
-[MIT license](LICENSE)
+[Contact the maintainer](mailto:zgx13025221026@163.com)
