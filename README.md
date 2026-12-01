@@ -1,10 +1,10 @@
 # TorchMap
 
-**A local dashboard for model versions, training curves, and checkpoint evaluations.**
+**Manage your models on a map.**
 
-See which model a run started from, what changed, and which checkpoint produced its score. 把模型分支、训练曲线和测试结果放在同一张路线图上。
+Give each model version a card. Connect cards to show what came from where, then open any card to find what changed, how it trained, and which checkpoint earned each score.
 
-[Quick start](#quick-start) · [简体中文](README.zh-CN.md) · [Connect your runs](#connect-your-runs) · [Codex skill](.agents/skills/torchmap/SKILL.md)
+[Quick start](#quick-start) · [Use it from AI agents](#use-torchmap-from-ai-agents) · [Connect your runs](#connect-your-runs) · [简体中文](README.zh-CN.md)
 
 ![TorchMap roadmap showing a baseline, ablations, fine-tunes, and merged experiments](docs/assets/torchmap-readme-map.png)
 
@@ -30,7 +30,7 @@ node examples/walkthrough.mjs
 
 Open the URL printed by the script. This fictional project includes a baseline, a run continued from a 40K EMA checkpoint, and evaluations linked to specific checkpoints.
 
-## Follow an experiment
+## Work from the map
 
 1. **Record the change.** Add a model card, link its upstream versions, and describe what changed. Repeats with a different seed can share a card as separate runs.
 2. **Compare training.** Double-click a card to see its curves alongside its direct parent. Select more cards on the roadmap to compare other branches.
@@ -47,16 +47,51 @@ Screenshots use fictional metrics.
 
 </details>
 
+## Use TorchMap from AI agents
+
+The local, read-only MCP server lets an agent find model cards, trace their lineage to an exact starting checkpoint, and look up checkpoint scores. Comparisons use the recorded dataset, split, protocol, and weight variant, and return links back to the viewer.
+
+Run `npm ci` in the TorchMap checkout and keep the viewer running. Add the server to Codex using the absolute path to your checkout.
+
+```sh
+codex mcp add torchmap -- node "/absolute/path/to/TorchMap/src/mcp.mjs"
+```
+
+<details>
+<summary>Configure another stdio MCP client</summary>
+
+```json
+{
+  "mcpServers": {
+    "torchmap": {
+      "command": "node",
+      "args": ["/absolute/path/to/TorchMap/src/mcp.mjs"]
+    }
+  }
+}
+```
+
+Set `TENSORMAP_URL` in the server environment if your viewer uses a different loopback address or port. The default is `http://127.0.0.1:18770`.
+
+</details>
+
+Try asking, “Which checkpoint did Delayed decay start from? Compare its 55K EMA score with Baseline on `heldout-v1`, and link both cards.”
+
 ## Connect your runs
 
 - **Existing experiment files.** Point the directory viewer at your shared project folder with `node src/directory-server.mjs "/path/to/projects"`. [Directory format](docs/protocol/directory-v1.zh-CN.md)
 - **Training and evaluation scripts.** Use `node src/cli.mjs help` or adapt the example to report metrics, register weights, and attach results. Set `"split": "test"` or `"split": "validation"` explicitly for custom datasets. [Event protocol](docs/protocol/v0.1.zh-CN.md) · [Runnable example](examples/walkthrough.mjs)
-- **Codex.** Give the included skill your project folder and output paths, then ask it to register a version or attach a report to a checkpoint. [Portable skill](skills/torchmap/)
+- **Codex skill.** Give the included skill your project folder and output paths to register a version or attach a report to a checkpoint. [Portable skill](skills/torchmap/)
 
 The protocol is framework-independent and retains the `tensormap/…` identifiers and `TENSORMAP_*` environment variables. The viewer binds to loopback. Use an SSH tunnel for shared access.
 
 **Development** · `npm ci` · `npm test` · `npx playwright install chromium` · `npm run test:ui`
 
 [v0.6.0](https://github.com/FunkyFrog1/TorchMap/tree/v0.6.0) · [Report an issue](https://github.com/FunkyFrog1/TorchMap/issues) · [MIT license](LICENSE)
+
+## Contributors
+
+- [FunkyFrog1](https://github.com/FunkyFrog1)
+- Codex contributed the local MCP integration and its documentation. [@codex](https://github.com/codex)
 
 [Contact the maintainer](mailto:zgx13025221026@163.com)

@@ -85,6 +85,7 @@ for (const [id, title, date] of [
       kind: "eval",
       checkpointId,
       dataset: "heldout-v1",
+      split: "validation",
       protocolId: "macro-v1",
     });
     await emit("attempt.started", ev);
