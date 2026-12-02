@@ -1,5 +1,7 @@
 # TorchMap
 
+[![最新版本](https://img.shields.io/github/v/tag/FunkyFrog1/TorchMap?label=version&color=216579)](https://github.com/FunkyFrog1/TorchMap/tags) [![MIT 许可证](https://img.shields.io/badge/license-MIT-557451)](../LICENSE)
+
 **用 Map 管理你的模型。**
 
 把每个模型版本做成一张卡片，用连线记下它从哪里来。想知道这版改了什么、怎么训练的、分数是哪份权重测出来的，打开卡片就能找到。
@@ -51,14 +53,21 @@ node examples/walkthrough.mjs
 
 本地只读 MCP 可以让 Agent 找到模型卡片、追溯初始化所用的 checkpoint，以及查询评测分数。对比按已登记的数据集、划分、评测协议和权重类型配对，结果附查看器链接。
 
-在 TorchMap 仓库里运行 `npm ci`，保持查看器运行。用仓库的绝对路径给 Codex 添加 MCP。
+[![Codex 配置](https://img.shields.io/badge/Codex-Setup-27665e)](#codex) [![Cursor 配置](https://img.shields.io/badge/Cursor-Setup-424952)](#cursor) [![在 VS Code 中安装 MCP](https://img.shields.io/badge/VS_Code-Install_MCP-0078d4)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522torchmap%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522node%2522%252C%2522args%2522%253A%255B%2522%2524%257Binput%253AtorchmapEntry%257D%2522%255D%252C%2522inputs%2522%253A%255B%257B%2522id%2522%253A%2522torchmapEntry%2522%252C%2522type%2522%253A%2522promptString%2522%252C%2522description%2522%253A%2522Absolute%2520path%2520to%2520TorchMap%252Fsrc%252Fmcp.mjs%2522%257D%255D%257D)
+
+先在 TorchMap 仓库里运行 `npm ci` 并启动查看器。VS Code 按钮会打开安装确认页，首次启动 MCP 时输入本机 `TorchMap/src/mcp.mjs` 的绝对路径。
+
+### Codex
+
+将下方路径替换为本机入口文件的绝对路径。
 
 ```sh
 codex mcp add torchmap -- node "/absolute/path/to/TorchMap/src/mcp.mjs"
 ```
 
-<details>
-<summary>配置其他支持 stdio 的 MCP 客户端</summary>
+### Cursor
+
+在项目的 `.cursor/mcp.json` 中添加以下配置，并换成本机入口文件的绝对路径。
 
 ```json
 {
@@ -72,8 +81,6 @@ codex mcp add torchmap -- node "/absolute/path/to/TorchMap/src/mcp.mjs"
 ```
 
 查看器使用其他本地回环地址或端口时，在 MCP 服务的环境变量中设置 `TENSORMAP_URL`。默认地址为 `http://127.0.0.1:18770`。
-
-</details>
 
 可以问 Agent：「Delayed decay 从哪份权重开始训练的？对比它和 Baseline 在 `heldout-v1` 上的 55K EMA 分数，把两张卡片的链接给我。」
 

@@ -1,5 +1,7 @@
 # TorchMap
 
+[![Latest tag](https://img.shields.io/github/v/tag/FunkyFrog1/TorchMap?label=version&color=216579)](https://github.com/FunkyFrog1/TorchMap/tags) [![MIT license](https://img.shields.io/badge/license-MIT-557451)](LICENSE)
+
 **Manage your models on a map.**
 
 Give each model version a card. Connect cards to show what came from where, then open any card to find what changed, how it trained, and which checkpoint earned each score.
@@ -51,14 +53,21 @@ Screenshots use fictional metrics.
 
 The local, read-only MCP server lets an agent find model cards, trace their lineage to an exact starting checkpoint, and look up checkpoint scores. Comparisons use the recorded dataset, split, protocol, and weight variant, and return links back to the viewer.
 
-Run `npm ci` in the TorchMap checkout and keep the viewer running. Add the server to Codex using the absolute path to your checkout.
+[![Configure Codex](https://img.shields.io/badge/Codex-Setup-27665e)](#codex) [![Configure Cursor](https://img.shields.io/badge/Cursor-Setup-424952)](#cursor) [![Install MCP in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0078d4)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522torchmap%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522node%2522%252C%2522args%2522%253A%255B%2522%2524%257Binput%253AtorchmapEntry%257D%2522%255D%252C%2522inputs%2522%253A%255B%257B%2522id%2522%253A%2522torchmapEntry%2522%252C%2522type%2522%253A%2522promptString%2522%252C%2522description%2522%253A%2522Absolute%2520path%2520to%2520TorchMap%252Fsrc%252Fmcp.mjs%2522%257D%255D%257D)
+
+Run `npm ci` in your TorchMap checkout and start the viewer. The VS Code button opens the install dialog. When first starting the server, enter the absolute path to your local `TorchMap/src/mcp.mjs`.
+
+### Codex
+
+Replace the path below with the absolute path to your local entry point.
 
 ```sh
 codex mcp add torchmap -- node "/absolute/path/to/TorchMap/src/mcp.mjs"
 ```
 
-<details>
-<summary>Configure another stdio MCP client</summary>
+### Cursor
+
+Add this entry to your project’s `.cursor/mcp.json` and replace the path with the absolute path to your local entry point.
 
 ```json
 {
@@ -72,8 +81,6 @@ codex mcp add torchmap -- node "/absolute/path/to/TorchMap/src/mcp.mjs"
 ```
 
 Set `TENSORMAP_URL` in the server environment if your viewer uses a different loopback address or port. The default is `http://127.0.0.1:18770`.
-
-</details>
 
 Try asking, “Which checkpoint did Delayed decay start from? Compare its 55K EMA score with Baseline on `heldout-v1`, and link both cards.”
 
