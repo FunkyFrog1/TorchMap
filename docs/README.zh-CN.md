@@ -94,7 +94,7 @@ codex mcp add torchmap -- node "/absolute/path/to/TorchMap/src/mcp.mjs"
 
 **开发检查** · `npm ci` · `npm test` · `npx playwright install chromium` · `npm run test:ui`
 
-[v0.6.0](https://github.com/FunkyFrog1/TorchMap/tree/v0.6.0) · [反馈问题](https://github.com/FunkyFrog1/TorchMap/issues) · [MIT 许可证](../LICENSE)
+[v0.6.1](https://github.com/FunkyFrog1/TorchMap/releases/tag/v0.6.1) · [反馈问题](https://github.com/FunkyFrog1/TorchMap/issues) · [MIT 许可证](../LICENSE)
 
 ## 贡献者
 

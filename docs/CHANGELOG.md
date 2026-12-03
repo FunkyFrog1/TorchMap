@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1
+
+- Zoom the Map around the pointer with the mouse wheel, including high-resolution wheels. Drag the canvas to pan.
+- Keep the refresh time and button visible while scrolling through Training, Validation and Test results.
+- Use a gear icon for Settings in the sidebar.
+
 ## 0.5.0 · TorchMap protocol preview
 
 Separate maps from append-only run events. Add attempts, checkpoint-linked evaluation, CLI, a local process wrapper, manual attachments and an optional agent skill. First start copies active legacy maps into a separate workspace.

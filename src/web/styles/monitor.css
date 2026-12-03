@@ -783,6 +783,14 @@ html[data-theme="dusk"] .console-mode :is(.metric-heading h2,.date-heading stron
   font-family:Consolas,"Microsoft YaHei",monospace;
 }
 .monitor-refresh { display:flex; align-items:center; gap:.65rem; margin:0 0 .7rem; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.monitor-content > .monitor-refresh {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-block: .35rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
 .monitor-refresh button { color:var(--action); background:var(--panel); border:1px solid var(--line); padding:3px 8px; border-radius:3px; cursor:pointer; }
 .monitor-refresh button:disabled { opacity:.55; cursor:wait; }
 .settings-palettes { grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr)); }

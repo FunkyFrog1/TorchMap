@@ -94,7 +94,7 @@ The protocol is framework-independent and retains the `tensormap/…` identifier
 
 **Development** · `npm ci` · `npm test` · `npx playwright install chromium` · `npm run test:ui`
 
-[v0.6.0](https://github.com/FunkyFrog1/TorchMap/tree/v0.6.0) · [Report an issue](https://github.com/FunkyFrog1/TorchMap/issues) · [MIT license](LICENSE)
+[v0.6.1](https://github.com/FunkyFrog1/TorchMap/releases/tag/v0.6.1) · [Report an issue](https://github.com/FunkyFrog1/TorchMap/issues) · [MIT license](LICENSE)
 
 ## Contributors
 

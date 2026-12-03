@@ -115,6 +115,26 @@ test("blank canvas restores all card and wire colors and clears the URL selectio
   }
 });
 
+test("vertical wheel zooms around the pointer at precision and notched deltas", async ({ page }) => {
+  const viewport = page.locator("#viewport");
+  const camera = () => page.locator("#world").evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return { scale: Number(el.style.zoom), x: rect.left, y: rect.top };
+  });
+  const box = await viewport.boundingBox();
+  const clientX = Math.round(box.x + 90), clientY = Math.round(box.y + 70);
+  for (const delta of [24, 53.5, 100, 120]) {
+    const before = await camera();
+    await viewport.dispatchEvent("wheel", { clientX, clientY, deltaY: -delta });
+    const after = await camera();
+    expect(after.scale).toBeGreaterThan(before.scale);
+    expect(Math.abs(after.x + (clientX - before.x) * after.scale / before.scale - clientX)).toBeLessThan(1);
+    expect(Math.abs(after.y + (clientY - before.y) * after.scale / before.scale - clientY)).toBeLessThan(1);
+    await viewport.dispatchEvent("wheel", { clientX, clientY, deltaY: delta });
+    expect((await camera()).scale).toBeCloseTo(before.scale, 5);
+  }
+});
+
 test("pan and canceled gestures preserve selection", async ({ page }) => {
   await page.locator('.experiment-node[data-id="v3"]').click();
   const box = await page.locator("#viewport").boundingBox();
@@ -1154,6 +1174,31 @@ test("connector date follows zoom and pan; releasing outside the canvas creates 
   await expect(page.locator("#node-dialog")).not.toBeVisible();
   await expect(page.locator(".branch-preview,.branch-date")).toHaveCount(0);
   expect(await (await request.get(url + "api/project")).json()).toEqual(before);
+});
+
+test("refresh stays clickable at the top of each scrolled metrics page", async ({ page }) => {
+  await page.locator(".map-close").click();
+  await page.addStyleTag({ content: ".monitor-results { min-height: 200vh; }" });
+  const panel = page.locator(".monitor-center");
+  const bar = page.locator(".monitor-refresh");
+  for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    for (const view of ["training", "validation", "test"]) {
+      await page.locator(`[data-view="${view}"]`).click();
+      await expect(bar.locator("button")).toBeEnabled();
+      await panel.evaluate(el => { el.scrollTop = 400; });
+      await expect.poll(() => panel.evaluate(el => el.scrollTop)).toBe(400);
+      const bounds = await bar.boundingBox();
+      expect(bounds.y).toBeCloseTo((await panel.boundingBox()).y, 0);
+      const refresh = page.waitForResponse(response => {
+        const url = new URL(response.url());
+        return url.pathname === "/api/monitor" && url.searchParams.get("refresh") === "1" && response.ok();
+      });
+      await bar.locator("button").click();
+      await refresh;
+      expect(await panel.evaluate(el => el.scrollTop)).toBe(400);
+    }
+  }
 });
 
 test("branch inspector overlays parent curves and follows the exact evaluation checkpoint", async ({

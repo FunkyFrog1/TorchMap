@@ -105,7 +105,6 @@ export class MapCanvas {
 
   bindScrollGestures() {
     const viewport = this.viewport;
-    let lastPan = -Infinity;
     let nativePinchScale = null;
     const zoomAt = (event, scale) => {
       const rect = viewport.getBoundingClientRect();
@@ -122,16 +121,13 @@ export class MapCanvas {
         return;
       }
 
-      // WheelEvent has no device type. Recognize common discrete wheel ticks;
-      // keep continuous pixel deltas (including momentum) on the pan path.
-      const magnitude = Math.abs(deltaY);
-      const discrete = deltaMode !== 0 ||
-        (magnitude > 0 && (magnitude % 100 === 0 || magnitude % 120 === 0));
-      if (discrete && !deltaX && !event.shiftKey && event.timeStamp - lastPan > 180) {
-        zoomAt(event, this.scale * Math.pow(1.12, -Math.sign(deltaY)));
+      if (deltaX === 0 && !event.shiftKey) {
+        const ticks = deltaMode === 0
+          ? Math.max(-1, Math.min(1, deltaY / 100))
+          : Math.sign(deltaY);
+        zoomAt(event, this.scale * Math.pow(1.12, -ticks));
         return;
       }
-      lastPan = event.timeStamp;
       if (event.shiftKey && !deltaX) this.panX -= deltaY * unit;
       else {
         this.panX -= deltaX * unit;
