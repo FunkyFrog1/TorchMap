@@ -53,6 +53,15 @@ test("local save roundtrips to disk; invalid projects do not overwrite it", asyn
     "tensormap",
   );
   assert.equal((await response.json()).title, original.title);
+  const homepage = await (await fetch(url)).text();
+  for (const name of ["torchmap-logo", "torchmap-favicon"]) {
+    const asset = "assets/" + name + ".svg";
+    assert.ok(homepage.includes('"/' + asset + '"'));
+    const image = await fetch(url + asset);
+    assert.equal(image.status, 200);
+    assert.match(image.headers.get("content-type"), /^image\/svg\+xml\b/);
+    assert.match(await image.text(), /<svg\b/);
+  }
   const migrated = path.join(
     directory,
     "tensormap",

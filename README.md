@@ -1,4 +1,4 @@
-# TorchMap
+# <img src="src/web/assets/torchmap-logo.svg" alt="TorchMap" width="340">
 
 [![Latest tag](https://img.shields.io/github/v/tag/FunkyFrog1/TorchMap?label=version&color=216579)](https://github.com/FunkyFrog1/TorchMap/tags) [![MIT license](https://img.shields.io/badge/license-MIT-557451)](LICENSE)
 

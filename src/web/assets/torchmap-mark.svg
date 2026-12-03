@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="136" viewBox="0 0 136 136" role="img" aria-labelledby="title">
+  <title id="title">TorchMap folded map with a red and white needle</title>
+  <g transform="translate(0 4)">
+  <g id="folded-map" stroke="#181817" stroke-width="4.8" stroke-linejoin="round" stroke-linecap="round">
+    <path id="hard-shadow" fill="#181817" d="M12 41 48 24 81 37 116 20V91L81 109 48 96 12 113Z" transform="translate(4.4 5.8)"/>
+    <path fill="#D9AD78" d="M12 41 48 24 81 37 116 20V91L81 109 48 96 12 113Z"/>
+    <path fill="#F3E0B8" d="M48 24 81 37V109L48 96Z"/>
+    <path fill="#68A39B" d="M81 37 116 20V91L81 109Z"/>
+  </g>
+  <g id="trail" fill="none" stroke="#181817" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 82 48 62 64 68 94 45M64 68V82"/>
+    <circle cx="26" cy="82" r="4.6" fill="#FFFFFF"/>
+    <circle cx="64" cy="85" r="3.8" fill="#FFFFFF"/>
+  </g>
+  <g id="compass-needle" transform="translate(103 37) rotate(32)" stroke-linejoin="round">
+    <path fill="#FFFFFF" d="M0-35 12 0 0 32-12 0Z"/>
+    <path fill="#ED372D" d="M0-35 12 0H-12Z"/>
+    <path fill="none" stroke="#181817" stroke-width="3" d="M-12 0H12"/>
+    <path fill="none" stroke="#181817" stroke-width="4.4" d="M0-35 12 0 0 32-12 0Z"/>
+  </g>
+  </g>
+</svg>

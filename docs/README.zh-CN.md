@@ -1,4 +1,4 @@
-# TorchMap
+# <img src="../src/web/assets/torchmap-logo.svg" alt="TorchMap" width="340">
 
 [![最新版本](https://img.shields.io/github/v/tag/FunkyFrog1/TorchMap?label=version&color=216579)](https://github.com/FunkyFrog1/TorchMap/tags) [![MIT 许可证](https://img.shields.io/badge/license-MIT-557451)](../LICENSE)
 

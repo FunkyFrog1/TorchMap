@@ -88,6 +88,12 @@ select:focus-visible {
 .brand span {
   color: inherit;
 }
+.brand-logo {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+}
 .project-heading {
   display: flex;
   flex-direction: column;

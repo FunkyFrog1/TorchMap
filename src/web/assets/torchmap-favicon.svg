@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">TorchMap</title>
+  <g stroke="#181817" stroke-width="1.3" stroke-linejoin="round">
+    <path fill="#181817" transform="translate(.6 .9)" d="M2 7.8 8.4 4.8 14.2 7 20.8 4.2V17L14.2 20.5 8.4 18.1 2 21Z"/>
+    <path fill="#D9AD78" d="M2 7.8 8.4 4.8 14.2 7 20.8 4.2V17L14.2 20.5 8.4 18.1 2 21Z"/>
+    <path fill="#F3E0B8" d="M8.4 4.8 14.2 7V20.5L8.4 18.1Z"/>
+    <path fill="#68A39B" d="M14.2 7 20.8 4.2V17L14.2 20.5Z"/>
+    <g transform="translate(18.25 6.9) rotate(32)">
+      <path fill="#FFFFFF" d="M0-6.6 2.65 0 0 6.1-2.65 0Z"/>
+      <path fill="#ED372D" stroke="none" d="M0-6.6 2.65 0H-2.65Z"/>
+      <path fill="none" stroke-width=".65" d="M-2.65 0H2.65"/>
+      <path fill="none" d="M0-6.6 2.65 0 0 6.1-2.65 0Z"/>
+    </g>
+  </g>
+</svg>

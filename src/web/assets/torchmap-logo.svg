@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="698" height="150" viewBox="0 0 698 150" role="img" aria-labelledby="title desc">
+  <title id="title">TorchMap</title>
+  <desc id="desc">A three-color folded map with a red and white compass needle pointing northeast, beside the TorchMap wordmark.</desc>
+  <style>@media (prefers-color-scheme: dark) { #torchmap-lettering { fill: #f3eada; } }</style>
+  <g transform="translate(8 12)">
+  <g id="folded-map" stroke="#181817" stroke-width="4.8" stroke-linejoin="round" stroke-linecap="round">
+    <path id="hard-shadow" fill="#181817" d="M12 41 48 24 81 37 116 20V91L81 109 48 96 12 113Z" transform="translate(4.4 5.8)"/>
+    <path fill="#D9AD78" d="M12 41 48 24 81 37 116 20V91L81 109 48 96 12 113Z"/>
+    <path fill="#F3E0B8" d="M48 24 81 37V109L48 96Z"/>
+    <path fill="#68A39B" d="M81 37 116 20V91L81 109Z"/>
+  </g>
+  <g id="trail" fill="none" stroke="#181817" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 82 48 62 64 68 94 45M64 68V82"/>
+    <circle cx="26" cy="82" r="4.6" fill="#FFFFFF"/>
+    <circle cx="64" cy="85" r="3.8" fill="#FFFFFF"/>
+  </g>
+  <g id="compass-needle" transform="translate(103 37) rotate(32)" stroke-linejoin="round">
+    <path fill="#FFFFFF" d="M0-35 12 0 0 32-12 0Z"/>
+    <path fill="#ED372D" d="M0-35 12 0H-12Z"/>
+    <path fill="none" stroke="#181817" stroke-width="3" d="M-12 0H12"/>
+    <path fill="none" stroke="#181817" stroke-width="4.4" d="M0-35 12 0 0 32-12 0Z"/>
+  </g>
+  </g>
+  <g id="torchmap-lettering" fill="#181817" fill-rule="evenodd" transform="translate(153 29) scale(1.32)">
+    <path id="T" d="M0 0H52V12H33V60H19V12H0Z"/>
+    <path id="o" transform="translate(44)" d="M0 38C0 23.8 10 14.7 24.4 14.7S48.8 23.8 48.8 38 38.8 61.3 24.4 61.3 0 52.2 0 38ZM13.6 38C13.6 45.8 17.5 50.4 24.4 50.4S35.2 45.8 35.2 38 31.2 25.6 24.4 25.6 13.6 30.2 13.6 38Z"/>
+    <path id="r" transform="translate(97)" d="M0 16H12.8V23.4C16.5 17.5 21.4 14.4 29.8 15.1V28.1C19.3 26.9 13.6 30.9 13.6 40.5V60H0Z"/>
+    <path id="c" transform="translate(127)" d="M45.9 30.6 33.3 33.3C32.1 28.4 29.2 25.7 24 25.7 17.4 25.7 13.6 30.4 13.6 38S17.5 50.3 24 50.3C29.2 50.3 32.1 47.7 33.6 42.7L46.1 45.2C43.8 55.1 35.2 61.3 23.9 61.3 9.4 61.3 0 52.1 0 38S9.5 14.7 24 14.7C35.6 14.7 43.5 20.6 45.9 30.6Z"/>
+    <path id="h" transform="translate(178)" d="M0 0H13.5V21.7C16.6 17.3 21.2 14.7 27.4 14.7 38.7 14.7 44.4 21.2 44.4 33V60H30.8V35.6C30.8 29.3 28.5 26.3 23.3 26.3 17.4 26.3 13.5 30.5 13.5 37.2V60H0Z"/>
+    <path id="M" transform="translate(229)" d="M0 0H17L33 35.6 49 0H66V60H52.5V21.2L37.8 51.9H27.8L13.5 21.2V60H0Z"/>
+    <path id="a" transform="translate(300)" d="M1.4 28.4C3.7 19.2 11.7 14.7 23.6 14.7 37.6 14.7 44.5 21 44.5 32.5V60H31.8V54.6C28.7 59.1 23 61.3 16.4 61.3 6.4 61.3 0 56 0 47.6 0 38.8 6.7 34.2 19 33.3L31.3 32.4V31.9C31.3 27 28.5 24.5 23.2 24.5 18.3 24.5 15.5 26.5 14.3 30ZM31.3 40.8 21.3 41.6C15.8 42.1 13.2 43.7 13.2 47 13.2 50.1 15.7 52 20.1 52 26.8 52 31.3 47.6 31.3 42.5Z"/>
+    <path id="p" transform="translate(350)" d="M0 16H13.1V21.6C16.3 17.3 21.4 14.7 27.9 14.7 40.1 14.7 48.1 24.1 48.1 38S40 61.3 27.9 61.3C21.5 61.3 16.5 59.1 13.5 55.2V75H0ZM13.4 38C13.4 45.7 17.6 50.3 24 50.3S34.4 45.6 34.4 38 30.4 25.7 24 25.7 13.4 30.3 13.4 38Z"/>
+  </g>
+</svg>
